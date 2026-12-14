@@ -653,6 +653,51 @@ document.addEventListener('keydown', event => {
 
   showFreeCodeScene();
 });
+// =====================================
+// GOLDEN GOO REMOVAL CODE
+// Enter 06162010 to remove Golden Goo
+// =====================================
+
+const goldenRemovalButton = document.getElementById('go');
+
+if (goldenRemovalButton) {
+  const previousRemovalHandler = goldenRemovalButton.onclick;
+
+  goldenRemovalButton.onclick = function () {
+    const enteredCode = document
+      .getElementById('code')
+      .value.trim();
+
+    if (enteredCode === '06162010') {
+      // Remove the saved Golden Goo unlock
+      localStorage.removeItem('gummylabz_golden_goo_unlocked');
+
+      // Remove Golden Goo from the character list
+      const goldenIndex = KINDS.findIndex(
+        character => character.n === 'Golden Goo'
+      );
+
+      if (goldenIndex !== -1) {
+        KINDS.splice(goldenIndex, 1);
+      }
+
+      // Remove its selection button
+      document.getElementById('goldenGooButton')?.remove();
+
+      // Close its reward popup if present
+      document.getElementById('goldenGooPopup')?.remove();
+
+      // Clear the code field
+      document.getElementById('code').value = '';
+    }
+
+    // Keep the original redemption system working
+    if (previousRemovalHandler) {
+      previousRemovalHandler.call(this);
+    }
+  };
+}
+
 
 
 </script></body></html>
