@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfff9">
 <title>Gummy Labs | Official Website</title>
 <meta name="description" content="The official Gummy Labs development website.">
 
@@ -12,16 +14,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* ONE CENTRAL GAME ADDRESS */
-const GUMMY_GAME_URL = "https://serene-cendol-c1ca9b.netlify.app/";
+/* GUMMY LABS GAME ADDRESS */
+const GUMMY_GAME_URL =
+  "https://hillybillyriddly.github.io/GummyLabz/game.html";
 
-/* FORCE THE MAIN BROWSER PAGE TO OPEN THE GAME */
 function launchGummyGame(){
-  try{
-    window.top.location.assign(GUMMY_GAME_URL);
-  }catch(error){
-    window.open(GUMMY_GAME_URL,"_blank","noopener");
-  }
+  window.location.assign(GUMMY_GAME_URL);
 }
 </script>
 
@@ -38,11 +36,18 @@ function launchGummyGame(){
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,sans-serif;overflow-x:hidden}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Nunito,sans-serif;
+  overflow-x:hidden;
+}
 h1,h2,h3,h4,.logo{font-family:Fredoka,sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
+[hidden]{display:none!important}
 
 .top-strip{
   padding:8px 12px;
@@ -98,9 +103,13 @@ nav a{
   font-size:13px;
   font-weight:900;
 }
-
 nav a:hover{color:var(--green-dark)}
-.nav-contact{padding:9px 13px;border-radius:11px;background:#e5f9eb;color:var(--green-dark)}
+.nav-contact{
+  padding:9px 13px;
+  border-radius:11px;
+  background:#e5f9eb;
+  color:var(--green-dark);
+}
 
 .hero{
   padding:78px 7%;
@@ -145,10 +154,30 @@ nav a:hover{color:var(--green-dark)}
   line-height:1.8;
 }
 
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{display:inline-block;padding:14px 20px;border-radius:13px;font-weight:1000}
-.btn-primary{background:#39c77d;color:white;box-shadow:0 5px 0 #21975a}
-.btn-secondary{background:white;color:#527363;border:1px solid #dceee2}
+.hero-buttons{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 20px;
+  border-radius:13px;
+  font-weight:1000;
+}
+
+.btn-primary{
+  background:#39c77d;
+  color:white;
+  box-shadow:0 5px 0 #21975a;
+}
+.btn-secondary{
+  background:white;
+  color:#527363;
+  border:1px solid #dceee2;
+}
 
 .mascot-wrap{
   position:relative;
@@ -174,7 +203,9 @@ nav a:hover{color:var(--green-dark)}
   cursor:pointer;
 }
 
-@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes float{
+  50%{transform:translateY(-10px)}
+}
 
 .float-tag{
   position:absolute;
@@ -186,7 +217,6 @@ nav a:hover{color:var(--green-dark)}
   font-size:12px;
   font-weight:1000;
 }
-
 .float-tag.one{top:35px;left:0}
 .float-tag.two{right:0;bottom:35px}
 
@@ -198,7 +228,6 @@ nav a:hover{color:var(--green-dark)}
   font-family:Fredoka,sans-serif;
   letter-spacing:1px;
 }
-
 .ticker b{color:#78e6a4}
 
 .section{
@@ -212,19 +241,33 @@ nav a:hover{color:var(--green-dark)}
   max-width:700px;
   margin:0 auto 38px;
 }
-
 .section-kicker{
   color:#36a96d;
   font-size:11px;
   font-weight:1000;
   letter-spacing:2px;
 }
+.section-heading h2{
+  font-size:clamp(35px,5vw,52px);
+  margin:10px 0;
+}
+.section-heading p{
+  color:var(--muted);
+  line-height:1.8;
+}
+.underline{
+  width:55px;
+  height:5px;
+  margin:18px auto;
+  background:linear-gradient(90deg,#55d98b,#8bdcff);
+  border-radius:10px;
+}
 
-.section-heading h2{font-size:clamp(35px,5vw,52px);margin:10px 0}
-.section-heading p{color:var(--muted);line-height:1.8}
-.underline{width:55px;height:5px;margin:18px auto;background:linear-gradient(90deg,#55d98b,#8bdcff);border-radius:10px}
-
-.about-grid,.roadmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.about-grid,.roadmap-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
 
 .about-card,.roadmap-card{
   padding:25px;
@@ -235,19 +278,36 @@ nav a:hover{color:var(--green-dark)}
 }
 
 .about-icon,.roadmap-icon{font-size:29px}
-.about-card h3,.roadmap-card h3{font-size:23px;margin:13px 0 8px}
-.about-card p,.roadmap-card p{color:#788797;font-size:13px;line-height:1.8}
+.about-card h3,.roadmap-card h3{
+  font-size:23px;
+  margin:13px 0 8px;
+}
+.about-card p,.roadmap-card p{
+  color:#788797;
+  font-size:13px;
+  line-height:1.8;
+}
 
 .prototype-section{
   padding:82px 7%;
   background:#20363c;
   color:white;
 }
-
 .prototype-inner{max-width:1060px;margin:auto}
-.prototype-heading h2{font-size:clamp(35px,5vw,52px);margin:9px 0}
-.prototype-heading p{max-width:620px;color:#b6c9c5;line-height:1.7}
-.status{background:#4cba7c25;color:#a3f1bd;border:1px solid #70d99c55}
+.prototype-heading h2{
+  font-size:clamp(35px,5vw,52px);
+  margin:9px 0;
+}
+.prototype-heading p{
+  max-width:620px;
+  color:#b6c9c5;
+  line-height:1.7;
+}
+.status{
+  background:#4cba7c25;
+  color:#a3f1bd;
+  border:1px solid #70d99c55;
+}
 
 #qlf-gallery{
   display:grid;
@@ -263,7 +323,6 @@ nav a:hover{color:var(--green-dark)}
   background:#29434a;
   overflow:hidden;
 }
-
 .qlf-public-item img,.qlf-public-item video{
   width:100%;
   max-height:300px;
@@ -271,22 +330,39 @@ nav a:hover{color:var(--green-dark)}
   background:#14282e;
   border-radius:10px;
 }
-
 .qlf-public-item h3{color:#a2edbb;margin-bottom:5px}
 .qlf-public-item p{color:#c1d0d5;font-size:13px}
+.qlf-media-error{color:#ffd1d1;font-size:12px}
 
-.prototype-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
-.prototype-detail{padding:18px;border:1px solid #ffffff1c;border-radius:16px;background:#ffffff09}
-.prototype-detail strong{display:block;color:#a2edbb;font-family:Fredoka,sans-serif;font-size:18px}
-.prototype-detail span{color:#b6c9c5;font-size:12px;line-height:1.6}
+.prototype-bottom{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:25px;
+}
+.prototype-detail{
+  padding:18px;
+  border:1px solid #ffffff1c;
+  border-radius:16px;
+  background:#ffffff09;
+}
+.prototype-detail strong{
+  display:block;
+  color:#a2edbb;
+  font-family:Fredoka,sans-serif;
+  font-size:18px;
+}
+.prototype-detail span{
+  color:#b6c9c5;
+  font-size:12px;
+  line-height:1.6;
+}
 
 .play-section{
   padding:78px 7%;
   background:linear-gradient(145deg,#eafff1,#effaff);
 }
-
 .play-inner{max-width:1100px;margin:auto}
-
 .play-card{
   padding:25px;
   border:1px solid #dcefe3;
@@ -294,9 +370,7 @@ nav a:hover{color:var(--green-dark)}
   background:white;
   box-shadow:0 12px 35px #294c3610;
 }
-
 .play-card p{color:#718296;line-height:1.7}
-
 .play-button{
   display:inline-block;
   margin:10px 0 20px;
@@ -308,9 +382,10 @@ nav a:hover{color:var(--green-dark)}
   font-weight:1000;
   box-shadow:0 5px 0 #21975a;
 }
-
-.play-button:hover{background:#2ab76e;transform:translateY(-1px)}
-
+.play-button:hover{
+  background:#2ab76e;
+  transform:translateY(-1px);
+}
 .play-frame{
   display:block;
   width:100%;
@@ -321,8 +396,11 @@ nav a:hover{color:var(--green-dark)}
   background:#172c32;
 }
 
-.character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-
+.character-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
 .character{
   padding:20px 14px;
   border:1px solid var(--line);
@@ -332,9 +410,10 @@ nav a:hover{color:var(--green-dark)}
   cursor:pointer;
   transition:transform .2s,box-shadow .2s;
 }
-
-.character:hover{transform:translateY(-4px);box-shadow:0 10px 25px #294c3610}
-
+.character:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px #294c3610;
+}
 .character-art{
   width:100px;
   height:100px;
@@ -344,7 +423,6 @@ nav a:hover{color:var(--green-dark)}
   border-radius:32px;
   background:var(--bg);
 }
-
 .character-art:before{
   content:"";
   width:68px;
@@ -353,10 +431,8 @@ nav a:hover{color:var(--green-dark)}
   border-radius:43% 57% 48% 52%;
   background:var(--color);
 }
-
 .character h3{margin:5px 0;font-size:22px}
 .character p{color:#8794a0;font-size:12px}
-
 .mascot-note{
   margin-top:24px;
   padding:19px;
@@ -370,26 +446,49 @@ nav a:hover{color:var(--green-dark)}
   max-width:none;
   background:linear-gradient(145deg,#edf8ff,#f5f0ff 55%,#edfff2);
 }
-
 .secrets-inner{max-width:1080px;margin:auto}
-
 .secret-directory{
   padding:26px;
   border:1px solid white;
   border-radius:24px;
   background:#ffffffc9;
 }
-
-.directory-heading{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.directory-heading{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
 .directory-heading h3{margin:0;font-size:25px}
 .directory-copy{color:#758397;line-height:1.7}
-.clue-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-
-.clue-card{padding:17px;border:1px solid #e7eaf2;border-radius:16px;background:white}
-.clue-card strong{font-family:Fredoka,sans-serif;font-size:19px}
-.clue-card p{color:#82909f;font-size:12px;line-height:1.6}
-.clue-card button,.terminal-card button{padding:10px 14px;border:0;border-radius:10px;background:#e8f8ee;color:#258653;font-weight:1000}
-
+.clue-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+.clue-card{
+  padding:17px;
+  border:1px solid #e7eaf2;
+  border-radius:16px;
+  background:white;
+}
+.clue-card strong{
+  font-family:Fredoka,sans-serif;
+  font-size:19px;
+}
+.clue-card p{
+  color:#82909f;
+  font-size:12px;
+  line-height:1.6;
+}
+.clue-card button,.terminal-card button{
+  padding:10px 14px;
+  border:0;
+  border-radius:10px;
+  background:#e8f8ee;
+  color:#258653;
+  font-weight:1000;
+}
 .clue-code{
   display:none;
   margin-top:12px;
@@ -400,7 +499,6 @@ nav a:hover{color:var(--green-dark)}
   font-weight:1000;
   letter-spacing:1px;
 }
-
 .clue-code.revealed{display:block}
 
 .terminal-card{
@@ -414,9 +512,16 @@ nav a:hover{color:var(--green-dark)}
   background:#263a49;
   color:white;
 }
-
-.terminal-card p{color:#c1d0d5;font-size:13px;line-height:1.6}
-.terminal-card button{background:#65df98;color:#174b32;padding:14px 19px}
+.terminal-card p{
+  color:#c1d0d5;
+  font-size:13px;
+  line-height:1.6;
+}
+.terminal-card button{
+  background:#65df98;
+  color:#174b32;
+  padding:14px 19px;
+}
 
 .contact{
   padding:52px 24px;
@@ -424,12 +529,31 @@ nav a:hover{color:var(--green-dark)}
   background:linear-gradient(135deg,#eaffef,#f0fbff);
   text-align:center;
 }
-
 .contact p{color:#708394;line-height:1.8}
-.email{display:inline-block;margin-top:16px;padding:14px;background:white;border-radius:12px;color:#218653;font-weight:1000;overflow-wrap:anywhere}
+.email{
+  display:inline-block;
+  margin-top:16px;
+  padding:14px;
+  background:white;
+  border-radius:12px;
+  color:#218653;
+  font-weight:1000;
+  overflow-wrap:anywhere;
+}
 
-footer{padding:28px;background:#20363c;color:#a8bfba;text-align:center;font-size:12px;line-height:2}
-footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
+footer{
+  padding:28px;
+  background:#20363c;
+  color:#a8bfba;
+  text-align:center;
+  font-size:12px;
+  line-height:2;
+}
+footer strong{
+  color:#e2ffeb;
+  font-family:Fredoka,sans-serif;
+  font-size:18px;
+}
 
 #gl-secret-screen{
   position:fixed;
@@ -441,9 +565,11 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   background:#0f1b2af2;
   backdrop-filter:blur(12px);
 }
-
-#gl-secret-screen.active{display:flex;align-items:center;justify-content:center}
-
+#gl-secret-screen.active{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 .secret-panel{
   width:min(790px,100%);
   max-height:calc(100vh - 40px);
@@ -453,11 +579,14 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   border-radius:24px;
   background:white;
 }
-
 .secret-panel h1{font-size:clamp(30px,5vw,45px)}
 .secret-panel p{color:#68798b;line-height:1.8}
-.secret-kicker{color:#26935b;font-size:11px;font-weight:1000;letter-spacing:2px}
-
+.secret-kicker{
+  color:#26935b;
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:2px;
+}
 .secret-input,.qlf-field{
   display:block;
   width:100%;
@@ -466,7 +595,6 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   border:1px solid #c5ddd4;
   border-radius:10px;
 }
-
 .secret-action,.secret-back,.qlf-button{
   padding:13px 18px;
   border:0;
@@ -475,10 +603,17 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   color:white;
   font-weight:1000;
 }
-
-.secret-back{display:block;width:100%;margin-top:20px;background:#263a49}
-.secret-error{color:#c23d50!important;font-weight:900;min-height:20px}
-
+.secret-back{
+  display:block;
+  width:100%;
+  margin-top:20px;
+  background:#263a49;
+}
+.secret-error{
+  color:#c23d50!important;
+  font-weight:900;
+  min-height:20px;
+}
 .reward-box,.secret-note{
   margin:18px 0;
   padding:19px;
@@ -487,7 +622,6 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   background:#edfff2;
   text-align:center;
 }
-
 .reward-box code{
   display:block;
   margin:12px 0;
@@ -496,8 +630,13 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   font-size:24px;
   overflow-wrap:anywhere;
 }
-
-.secret-letter,.secret-list{margin:15px 0;padding:19px;border-radius:15px;background:#f3f8f5;line-height:1.8}
+.secret-letter,.secret-list{
+  margin:15px 0;
+  padding:19px;
+  border-radius:15px;
+  background:#f3f8f5;
+  line-height:1.8;
+}
 .theme-shadow{background:#25283c;color:white}
 .theme-shadow p{color:#d7d3e7}
 .theme-shadow .secret-letter,.theme-shadow .secret-list{background:#34344b}
@@ -514,7 +653,6 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   padding:18px;
   background:#172b38ee;
 }
-
 #qlf-card{
   max-width:850px;
   margin:20px auto;
@@ -523,18 +661,41 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   background:#effff8;
   color:#263b45;
 }
-
 #qlf-card h1{font-family:Fredoka,sans-serif}
-#qlf-button{margin:5px}
-.qlf-button{margin:5px;background:#78d9bd;color:#173d35}
-.qlf-button:disabled{opacity:.5;cursor:not-allowed}
+.qlf-button{
+  margin:5px;
+  background:#78d9bd;
+  color:#173d35;
+}
+.qlf-button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
 #qlf-list{display:grid;gap:14px;margin-top:20px}
-
-.qlf-item{padding:14px;border-radius:14px;background:white}
-.qlf-item img,.qlf-item video{width:100%;max-height:300px;object-fit:contain;background:#17232d;border-radius:10px}
+.qlf-item{
+  padding:14px;
+  border-radius:14px;
+  background:white;
+}
+.qlf-item img,.qlf-item video{
+  width:100%;
+  max-height:300px;
+  object-fit:contain;
+  background:#17232d;
+  border-radius:10px;
+}
 .qlf-item textarea{min-height:70px}
-.qlf-status{padding:10px;border-radius:10px;background:#e2f7e9;color:#285b3c;overflow-wrap:anywhere}
-.qlf-delete{background:#ffd5d5;color:#822e2e}
+.qlf-status{
+  padding:10px;
+  border-radius:10px;
+  background:#e2f7e9;
+  color:#285b3c;
+  overflow-wrap:anywhere;
+}
+.qlf-delete{
+  background:#ffd5d5;
+  color:#822e2e;
+}
 
 @media(max-width:850px){
   header{flex-wrap:wrap;justify-content:center}
@@ -543,7 +704,6 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   .about-grid,.roadmap-grid,.prototype-bottom{grid-template-columns:1fr}
   .character-grid{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:600px){
   .hero{padding:55px 6%}
   .section,.prototype-section,.play-section{padding:62px 6%}
@@ -560,7 +720,9 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
 
 <body>
 
-<div class="top-strip">🧪 INDEPENDENT GAME DEVELOPMENT PROJECT · CURRENTLY IN DEVELOPMENT</div>
+<div class="top-strip">
+  🧪 INDEPENDENT GAME DEVELOPMENT PROJECT · CURRENTLY IN DEVELOPMENT
+</div>
 
 <header>
   <a class="logo" href="#home">
@@ -615,10 +777,8 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
 
       <svg class="goo-face" id="gooFace" viewBox="0 0 320 270"
         xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Goo mascot">
-
         <path d="M54 154 C39 139 42 117 59 108 C49 87 67 67 89 73 C93 47 119 39 139 55 C151 29 182 30 194 55 C217 43 240 59 237 83 C263 84 276 105 263 126 C283 144 272 169 252 176 C261 199 243 219 219 213 C206 239 179 243 160 224 C140 246 111 237 105 215 C79 226 57 208 65 186 C45 181 39 166 54 154Z"
           fill="#70d987" stroke="#225d3b" stroke-width="8" stroke-linejoin="round"/>
-
         <path d="M83 91 Q95 79 106 91" fill="none" stroke="#a9f2ae" stroke-width="8" stroke-linecap="round"/>
         <path d="M147 65 Q159 56 170 66" fill="none" stroke="#a9f2ae" stroke-width="7" stroke-linecap="round"/>
         <ellipse cx="117" cy="142" rx="9" ry="13" fill="#173f31"/>
@@ -635,7 +795,9 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
   </div>
 </section>
 
-<div class="ticker">🧪 <b>EXPERIMENT.</b> CREATE. 🫧 <b>DISCOVER.</b> PLAY. ⚙️ <b>BUILD.</b> REPEAT.</div>
+<div class="ticker">
+  🧪 <b>EXPERIMENT.</b> CREATE. 🫧 <b>DISCOVER.</b> PLAY. ⚙️ <b>BUILD.</b> REPEAT.
+</div>
 
 <section class="section" id="about">
   <div class="section-heading">
@@ -651,13 +813,11 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
       <h3>Experiment</h3>
       <p>Mix materials, test tools, and see what happens inside the sandbox. Every experiment has room for surprises.</p>
     </article>
-
     <article class="about-card">
       <div class="about-icon">🫧</div>
       <h3>Meet the gummies</h3>
       <p>Discover a growing cast of characters with their own looks, personalities, and places in the laboratory.</p>
     </article>
-
     <article class="about-card">
       <div class="about-icon">⚙️</div>
       <h3>Make a mess</h3>
@@ -708,18 +868,25 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
       <h2>🧪 Gummy Powder Lab</h2>
       <p>Your own little laboratory. Experiment with materials, gummies, and physics!</p>
 
-      <!-- THIS BUTTON DIRECTLY OPENS THE MAIN NETLIFY PAGE -->
       <button class="play-button" id="open-game" type="button">
         PLAY GAME 🎮
       </button>
 
-      <!-- THE EMBEDDED GAME ALSO USES THE SAME CENTRAL URL -->
       <iframe class="play-frame" id="game-frame"
         title="Gummy Powder Lab"
         allow="fullscreen; gamepad"
         allowfullscreen
         loading="lazy">
       </iframe>
+
+      <p>
+        Having trouble with the embedded game?
+        <a href="https://hillybillyriddly.github.io/GummyLabz/game.html"
+           target="_blank" rel="noopener noreferrer"
+           style="color:#198452;font-weight:900">
+          Open the game in a new tab ↗
+        </a>
+      </p>
     </div>
   </div>
 </section>
@@ -820,21 +987,18 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
           <button data-reveal="LABTOUR">Reveal code</button>
           <div class="clue-code" id="clue-LABTOUR">LABTOUR</div>
         </div>
-
         <div class="clue-card">
           <strong>🟢 Goo's Mystery</strong>
           <p>Goo has a special gift for anyone who finds him.</p>
           <button data-reveal="GOOFOUNDME">Reveal code</button>
           <div class="clue-code" id="clue-GOOFOUNDME">GOOFOUNDME</div>
         </div>
-
         <div class="clue-card">
           <strong>📁 Classified Lab Files</strong>
           <p>A mysterious character has left something behind.</p>
           <button data-reveal="HIDDENLAB">Reveal code</button>
           <div class="clue-code" id="clue-HIDDENLAB">HIDDENLAB</div>
         </div>
-
         <div class="clue-card">
           <strong>⭐ Future Possibilities</strong>
           <p>A personal message and a special surprise.</p>
@@ -881,14 +1045,17 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
 
     <div id="qlf-login">
       <h2>Owner Login</h2>
-      <input class="qlf-field" id="qlf-email" type="email" placeholder="Owner email" autocomplete="username">
-      <input class="qlf-field" id="qlf-password" type="password" placeholder="Owner password" autocomplete="current-password">
+      <input class="qlf-field" id="qlf-email" type="email"
+        placeholder="Owner email" autocomplete="username">
+      <input class="qlf-field" id="qlf-password" type="password"
+        placeholder="Owner password" autocomplete="current-password">
       <button class="qlf-button" id="qlf-login-button">SIGN IN</button>
     </div>
 
     <div id="qlf-manager" hidden>
       <h2>Upload footage</h2>
-      <input class="qlf-field" id="qlf-files" type="file" accept="image/*,video/*" multiple>
+      <input class="qlf-field" id="qlf-files" type="file"
+        accept="image/*,video/*" multiple>
       <div id="qlf-list"></div>
       <button class="qlf-button" id="qlf-upload">PUBLISH SELECTED FOOTAGE</button>
       <h2>Published footage</h2>
@@ -902,14 +1069,12 @@ footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
 </div>
 
 <script>
-/* GAME BUTTON AND EMBED SETUP */
+/* WEBSITE NAVIGATION AND GAME LAUNCH */
 
 document.getElementById("open-game").addEventListener("click",launchGummyGame);
 
-/* The embedded frame uses the same Netlify address. */
 document.getElementById("game-frame").src=GUMMY_GAME_URL;
 
-/* Prototype button only scrolls to footage. */
 document.getElementById("explore-project").addEventListener("click",function(event){
   event.preventDefault();
   document.getElementById("prototype").scrollIntoView({behavior:"smooth"});
@@ -1054,7 +1219,8 @@ function showGate(){
     <div class="secret-kicker">GUMMY LABS SECURITY TERMINAL</div>
     <h1>🔐 Secret Access</h1>
     <p>Enter a code you discovered in the directory or received from someone.</p>
-    <input class="secret-input" id="gl-code-entry" maxlength="40" placeholder="Enter your secret code..." autocomplete="off">
+    <input class="secret-input" id="gl-code-entry" maxlength="40"
+      placeholder="Enter your secret code..." autocomplete="off">
     <button class="secret-action" id="gl-submit-code">Unlock Secret</button>
     <p class="secret-error" id="gl-code-error" aria-live="polite"></p>
     <button class="secret-back" id="gl-back">Hey, let's go back to the labs</button>
@@ -1136,25 +1302,54 @@ const SUPABASE_KEY="sb_publishable_Bq9y5ZuGzi_KihboWpSiCA_HZIygR3s";
 const BUCKET="Gummis photos";
 const OWNER_ID="e43a047a-d55d-4964-ad73-a056e0b56683";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-
+const gallery=$("qlf-gallery");
 const panel=$("qlf-panel");
 const login=$("qlf-login");
 const manager=$("qlf-manager");
 const status=$("qlf-status");
 
+let db=null;
 let selectedFiles=[];
 let previewURLs=[];
+let busy=false;
 
-function say(message){status.textContent=message}
+function say(message){
+  status.textContent=message;
+}
 
 function clearPreviews(){
   previewURLs.forEach(url=>URL.revokeObjectURL(url));
   previewURLs=[];
 }
 
+function showGalleryError(message){
+  gallery.textContent=message;
+}
+
+function getMediaType(item){
+  return typeof item.media_type==="string" ? item.media_type : "";
+}
+
+async function initializeSupabase(){
+  if(!window.supabase||!window.supabase.createClient){
+    showGalleryError("The footage service could not load. Please refresh the page.");
+    say("Supabase library unavailable.");
+    return;
+  }
+
+  try{
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    await loadGallery();
+  }catch(error){
+    showGalleryError("The footage gallery could not connect.");
+    say("Connection error: "+error.message);
+  }
+}
+
 async function checkSession(){
+  if(!db)return;
+
   const {data,error}=await db.auth.getSession();
 
   if(error){
@@ -1170,7 +1365,9 @@ async function checkSession(){
     say("Owner account connected.");
     await loadOwnedFootage();
   }else{
-    if(user)await db.auth.signOut();
+    if(user){
+      await db.auth.signOut();
+    }
     login.hidden=false;
     manager.hidden=true;
     say("Please sign in with your owner account.");
@@ -1179,7 +1376,11 @@ async function checkSession(){
 
 function openManager(){
   panel.style.display="block";
-  checkSession();
+  if(db){
+    checkSession();
+  }else{
+    say("Footage service is still loading. Try again shortly.");
+  }
 }
 
 window.GummyFootageOpen=openManager;
@@ -1189,6 +1390,11 @@ $("qlf-close").addEventListener("click",()=>{
 });
 
 $("qlf-login-button").addEventListener("click",async()=>{
+  if(!db){
+    say("Footage service is not ready.");
+    return;
+  }
+
   const email=$("qlf-email").value.trim();
   const password=$("qlf-password").value;
 
@@ -1223,15 +1429,14 @@ $("qlf-login-button").addEventListener("click",async()=>{
 
 $("qlf-files").addEventListener("change",event=>{
   clearPreviews();
+  selectedFiles=[];
+  $("qlf-list").replaceChildren();
 
-  selectedFiles=Array.from(event.target.files).filter(file=>
+  const files=Array.from(event.target.files||[]).filter(file=>
     file.type.startsWith("image/")||file.type.startsWith("video/")
   );
 
-  const list=$("qlf-list");
-  list.replaceChildren();
-
-  selectedFiles.forEach(file=>{
+  files.forEach(file=>{
     const item=document.createElement("div");
     item.className="qlf-item";
 
@@ -1258,16 +1463,26 @@ $("qlf-files").addEventListener("change",event=>{
     }
 
     item.append(title,description,preview);
-    list.appendChild(item);
+    $("qlf-list").appendChild(item);
 
-    file.qlfTitle=title;
-    file.qlfDescription=description;
+    selectedFiles.push({
+      file,
+      titleInput:title,
+      descriptionInput:description
+    });
   });
 
   say(selectedFiles.length+" file(s) ready to publish.");
 });
 
 async function publish(){
+  if(!db){
+    say("Footage service is not ready.");
+    return;
+  }
+
+  if(busy)return;
+
   const {data:sessionData,error:sessionError}=await db.auth.getSession();
 
   if(sessionError||sessionData.session?.user?.id!==OWNER_ID){
@@ -1283,15 +1498,25 @@ async function publish(){
 
   const button=$("qlf-upload");
   button.disabled=true;
+  busy=true;
+
+  let published=0;
+  let failed=0;
+  const errors=[];
 
   try{
-    for(const file of selectedFiles){
+    for(const entry of selectedFiles){
+      const file=entry.file;
+
       if(file.size>100*1024*1024){
-        throw new Error(file.name+" exceeds the 100 MB limit.");
+        failed++;
+        errors.push(file.name+" exceeds the 100 MB limit.");
+        continue;
       }
 
       const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const path=Date.now()+"-"+crypto.randomUUID()+"-"+safeName;
+      const uniqueId=crypto.randomUUID();
+      const path=Date.now()+"-"+uniqueId+"-"+safeName;
 
       say("Uploading "+file.name+"...");
 
@@ -1300,19 +1525,27 @@ async function publish(){
         upsert:false
       });
 
-      if(uploadError)throw uploadError;
+      if(uploadError){
+        failed++;
+        errors.push(file.name+": "+uploadError.message);
+        continue;
+      }
 
       const {error:recordError}=await db.from("gummy_footage").insert({
-        title:file.qlfTitle.value.trim()||file.name,
-        description:file.qlfDescription.value.trim(),
+        title:entry.titleInput.value.trim()||file.name,
+        description:entry.descriptionInput.value.trim(),
         file_path:path,
         media_type:file.type
       });
 
       if(recordError){
         await db.storage.from(BUCKET).remove([path]);
-        throw recordError;
+        failed++;
+        errors.push(file.name+": "+recordError.message);
+        continue;
       }
+
+      published++;
     }
 
     selectedFiles=[];
@@ -1320,13 +1553,19 @@ async function publish(){
     $("qlf-files").value="";
     $("qlf-list").replaceChildren();
 
-    say("Published successfully! Your footage is now public.");
     await loadGallery();
     await loadOwnedFootage();
 
+    if(failed===0){
+      say("Published "+published+" file(s) successfully!");
+    }else{
+      say(published+" published; "+failed+" failed. "+errors.join(" | "));
+    }
+
   }catch(error){
-    say("Upload failed: "+error.message);
+    say("Upload problem: "+error.message);
   }finally{
+    busy=false;
     button.disabled=false;
   }
 }
@@ -1334,56 +1573,85 @@ async function publish(){
 $("qlf-upload").addEventListener("click",publish);
 
 function makeMedia(item){
+  const type=getMediaType(item);
+  const isVideo=type.startsWith("video/");
   const {data}=db.storage.from(BUCKET).getPublicUrl(item.file_path);
-  const media=document.createElement(item.media_type.startsWith("video/")?"video":"img");
+
+  const media=document.createElement(isVideo?"video":"img");
   media.src=data.publicUrl;
 
-  if(media.tagName==="VIDEO"){
+  if(isVideo){
     media.controls=true;
     media.playsInline=true;
     media.preload="metadata";
   }else{
-    media.alt=item.title;
+    media.alt=item.title||"Gummy Labs footage";
     media.loading="lazy";
   }
+
+  media.addEventListener("error",()=>{
+    const warning=document.createElement("p");
+    warning.className="qlf-media-error";
+    warning.textContent="This media file could not be displayed.";
+    media.replaceWith(warning);
+  });
 
   return media;
 }
 
 async function loadGallery(){
-  const gallery=$("qlf-gallery");
-  gallery.replaceChildren();
-
-  const {data,error}=await db.from("gummy_footage")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    gallery.textContent="Footage could not be loaded: "+error.message;
+  if(!db){
+    showGalleryError("Footage service is unavailable.");
     return;
   }
 
-  if(!data.length){
-    gallery.textContent="New gameplay footage will appear here!";
-    return;
+  gallery.textContent="Loading footage...";
+
+  try{
+    const {data,error}=await db.from("gummy_footage")
+      .select("*")
+      .order("created_at",{ascending:false});
+
+    if(error)throw error;
+
+    gallery.replaceChildren();
+
+    if(!data||!data.length){
+      gallery.textContent="New gameplay footage will appear here!";
+      return;
+    }
+
+    data.forEach(item=>{
+      const card=document.createElement("article");
+      card.className="qlf-public-item";
+
+      const heading=document.createElement("h3");
+      heading.textContent=item.title||"Untitled footage";
+
+      const description=document.createElement("p");
+      description.textContent=item.description||"";
+
+      if(!item.file_path){
+        card.append(heading,description);
+        const warning=document.createElement("p");
+        warning.className="qlf-media-error";
+        warning.textContent="This footage is missing its file location.";
+        card.appendChild(warning);
+      }else{
+        card.append(makeMedia(item),heading,description);
+      }
+
+      gallery.appendChild(card);
+    });
+
+  }catch(error){
+    showGalleryError("Footage could not be loaded: "+error.message);
   }
-
-  data.forEach(item=>{
-    const card=document.createElement("article");
-    card.className="qlf-public-item";
-
-    const heading=document.createElement("h3");
-    heading.textContent=item.title;
-
-    const description=document.createElement("p");
-    description.textContent=item.description||"";
-
-    card.append(makeMedia(item),heading,description);
-    gallery.appendChild(card);
-  });
 }
 
 async function loadOwnedFootage(){
+  if(!db)return;
+
   const list=$("qlf-owned-list");
   list.replaceChildren();
 
@@ -1396,7 +1664,7 @@ async function loadOwnedFootage(){
     return;
   }
 
-  if(!data.length){
+  if(!data||!data.length){
     list.textContent="You haven't published any footage yet.";
     return;
   }
@@ -1406,7 +1674,7 @@ async function loadOwnedFootage(){
     card.className="qlf-item";
 
     const heading=document.createElement("strong");
-    heading.textContent=item.title;
+    heading.textContent=item.title||"Untitled footage";
 
     const remove=document.createElement("button");
     remove.className="qlf-button qlf-delete";
@@ -1421,8 +1689,13 @@ async function loadOwnedFootage(){
         const {error:storageError}=await db.storage.from(BUCKET).remove([item.file_path]);
         if(storageError)throw storageError;
 
-        const {error:recordError}=await db.from("gummy_footage").delete().eq("id",item.id);
-        if(recordError)throw recordError;
+        const {error:recordError}=await db.from("gummy_footage")
+          .delete()
+          .eq("id",item.id);
+
+        if(recordError){
+          throw new Error("File removed, but its database entry could not be deleted: "+recordError.message);
+        }
 
         say("Footage deleted.");
         await loadGallery();
@@ -1440,6 +1713,8 @@ async function loadOwnedFootage(){
 }
 
 $("qlf-logout").addEventListener("click",async()=>{
+  if(!db)return;
+
   const {error}=await db.auth.signOut();
 
   if(error){
@@ -1452,7 +1727,7 @@ $("qlf-logout").addEventListener("click",async()=>{
   say("Signed out.");
 });
 
-loadGallery();
+initializeSupabase();
 
 })();
 </script>
