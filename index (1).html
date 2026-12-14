@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gummy Labs | Official Website</title>
+<meta name="description" content="The official Gummy Labs development website.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* ONE CENTRAL GAME ADDRESS */
+const GUMMY_GAME_URL = "https://serene-cendol-c1ca9b.netlify.app/";
+
+/* FORCE THE MAIN BROWSER PAGE TO OPEN THE GAME */
+function launchGummyGame(){
+  try{
+    window.top.location.assign(GUMMY_GAME_URL);
+  }catch(error){
+    window.open(GUMMY_GAME_URL,"_blank","noopener");
+  }
+}
+</script>
+
+<style>
+:root{
+  --green:#54d68a;
+  --green-dark:#198452;
+  --ink:#203b36;
+  --muted:#718296;
+  --cream:#fbfff9;
+  --line:#e2efe5;
+  --navy:#1c3339;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,.logo{font-family:Fredoka,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+.top-strip{
+  padding:8px 12px;
+  text-align:center;
+  background:var(--navy);
+  color:#d9f8e3;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.4px;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:12px 6%;
+  background:#fffffff2;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:24px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.logo-icon{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:#d8fbe4;
+}
+
+nav{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:#718092;
+  font-size:13px;
+  font-weight:900;
+}
+
+nav a:hover{color:var(--green-dark)}
+.nav-contact{padding:9px 13px;border-radius:11px;background:#e5f9eb;color:var(--green-dark)}
+
+.hero{
+  padding:78px 7%;
+  background:
+    radial-gradient(ellipse at 80% 18%,#a4f4c54d,transparent 36%),
+    linear-gradient(135deg,#f0fff4,#f7ffff 60%,#f2fff7);
+}
+
+.hero-inner{
+  max-width:1180px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:30px;
+}
+
+.eyebrow,.status{
+  display:inline-block;
+  padding:9px 14px;
+  border-radius:30px;
+  background:#e4fbea;
+  color:#258354;
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:1px;
+}
+
+.hero h1{
+  font-size:clamp(52px,7vw,86px);
+  line-height:.98;
+  margin:22px 0;
+}
+
+.green{color:#32b875}
+.blue{color:#60b9e9}
+
+.hero-copy{
+  max-width:550px;
+  color:#697d8d;
+  font-size:16px;
+  line-height:1.8;
+}
+
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;padding:14px 20px;border-radius:13px;font-weight:1000}
+.btn-primary{background:#39c77d;color:white;box-shadow:0 5px 0 #21975a}
+.btn-secondary{background:white;color:#527363;border:1px solid #dceee2}
+
+.mascot-wrap{
+  position:relative;
+  min-height:360px;
+  display:grid;
+  place-items:center;
+}
+
+.mascot-backdrop{
+  position:absolute;
+  width:min(350px,90%);
+  aspect-ratio:1;
+  border-radius:42% 58% 54% 46%;
+  background:#d9f9e3;
+  transform:rotate(-8deg);
+}
+
+.goo-face{
+  position:relative;
+  width:min(335px,92%);
+  filter:drop-shadow(0 15px 9px #278b5626);
+  animation:float 4s ease-in-out infinite;
+  cursor:pointer;
+}
+
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.float-tag{
+  position:absolute;
+  padding:10px 14px;
+  border:1px solid #edf4ee;
+  border-radius:13px;
+  background:white;
+  box-shadow:0 8px 20px #2b634018;
+  font-size:12px;
+  font-weight:1000;
+}
+
+.float-tag.one{top:35px;left:0}
+.float-tag.two{right:0;bottom:35px}
+
+.ticker{
+  padding:15px;
+  text-align:center;
+  background:#243b38;
+  color:#e1ffeb;
+  font-family:Fredoka,sans-serif;
+  letter-spacing:1px;
+}
+
+.ticker b{color:#78e6a4}
+
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:82px 7%;
+}
+
+.section-heading{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 38px;
+}
+
+.section-kicker{
+  color:#36a96d;
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:2px;
+}
+
+.section-heading h2{font-size:clamp(35px,5vw,52px);margin:10px 0}
+.section-heading p{color:var(--muted);line-height:1.8}
+.underline{width:55px;height:5px;margin:18px auto;background:linear-gradient(90deg,#55d98b,#8bdcff);border-radius:10px}
+
+.about-grid,.roadmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+
+.about-card,.roadmap-card{
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:white;
+  box-shadow:0 10px 28px #294c3609;
+}
+
+.about-icon,.roadmap-icon{font-size:29px}
+.about-card h3,.roadmap-card h3{font-size:23px;margin:13px 0 8px}
+.about-card p,.roadmap-card p{color:#788797;font-size:13px;line-height:1.8}
+
+.prototype-section{
+  padding:82px 7%;
+  background:#20363c;
+  color:white;
+}
+
+.prototype-inner{max-width:1060px;margin:auto}
+.prototype-heading h2{font-size:clamp(35px,5vw,52px);margin:9px 0}
+.prototype-heading p{max-width:620px;color:#b6c9c5;line-height:1.7}
+.status{background:#4cba7c25;color:#a3f1bd;border:1px solid #70d99c55}
+
+#qlf-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:17px;
+  margin:20px 0;
+}
+
+.qlf-public-item{
+  padding:13px;
+  border:1px solid #ffffff22;
+  border-radius:16px;
+  background:#29434a;
+  overflow:hidden;
+}
+
+.qlf-public-item img,.qlf-public-item video{
+  width:100%;
+  max-height:300px;
+  object-fit:contain;
+  background:#14282e;
+  border-radius:10px;
+}
+
+.qlf-public-item h3{color:#a2edbb;margin-bottom:5px}
+.qlf-public-item p{color:#c1d0d5;font-size:13px}
+
+.prototype-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.prototype-detail{padding:18px;border:1px solid #ffffff1c;border-radius:16px;background:#ffffff09}
+.prototype-detail strong{display:block;color:#a2edbb;font-family:Fredoka,sans-serif;font-size:18px}
+.prototype-detail span{color:#b6c9c5;font-size:12px;line-height:1.6}
+
+.play-section{
+  padding:78px 7%;
+  background:linear-gradient(145deg,#eafff1,#effaff);
+}
+
+.play-inner{max-width:1100px;margin:auto}
+
+.play-card{
+  padding:25px;
+  border:1px solid #dcefe3;
+  border-radius:25px;
+  background:white;
+  box-shadow:0 12px 35px #294c3610;
+}
+
+.play-card p{color:#718296;line-height:1.7}
+
+.play-button{
+  display:inline-block;
+  margin:10px 0 20px;
+  padding:14px 22px;
+  border:0;
+  border-radius:13px;
+  background:#39c77d;
+  color:white;
+  font-weight:1000;
+  box-shadow:0 5px 0 #21975a;
+}
+
+.play-button:hover{background:#2ab76e;transform:translateY(-1px)}
+
+.play-frame{
+  display:block;
+  width:100%;
+  height:min(75vh,750px);
+  min-height:450px;
+  border:0;
+  border-radius:15px;
+  background:#172c32;
+}
+
+.character-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+.character{
+  padding:20px 14px;
+  border:1px solid var(--line);
+  border-radius:21px;
+  background:white;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.character:hover{transform:translateY(-4px);box-shadow:0 10px 25px #294c3610}
+
+.character-art{
+  width:100px;
+  height:100px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 14px;
+  border-radius:32px;
+  background:var(--bg);
+}
+
+.character-art:before{
+  content:"";
+  width:68px;
+  height:68px;
+  border:4px solid #203b3620;
+  border-radius:43% 57% 48% 52%;
+  background:var(--color);
+}
+
+.character h3{margin:5px 0;font-size:22px}
+.character p{color:#8794a0;font-size:12px}
+
+.mascot-note{
+  margin-top:24px;
+  padding:19px;
+  border-radius:17px;
+  background:#eaffef;
+  color:#527b62;
+  line-height:1.7;
+}
+
+.secrets-section{
+  max-width:none;
+  background:linear-gradient(145deg,#edf8ff,#f5f0ff 55%,#edfff2);
+}
+
+.secrets-inner{max-width:1080px;margin:auto}
+
+.secret-directory{
+  padding:26px;
+  border:1px solid white;
+  border-radius:24px;
+  background:#ffffffc9;
+}
+
+.directory-heading{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.directory-heading h3{margin:0;font-size:25px}
+.directory-copy{color:#758397;line-height:1.7}
+.clue-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+
+.clue-card{padding:17px;border:1px solid #e7eaf2;border-radius:16px;background:white}
+.clue-card strong{font-family:Fredoka,sans-serif;font-size:19px}
+.clue-card p{color:#82909f;font-size:12px;line-height:1.6}
+.clue-card button,.terminal-card button{padding:10px 14px;border:0;border-radius:10px;background:#e8f8ee;color:#258653;font-weight:1000}
+
+.clue-code{
+  display:none;
+  margin-top:12px;
+  padding:11px;
+  border-radius:10px;
+  background:#26394b;
+  color:white;
+  font-weight:1000;
+  letter-spacing:1px;
+}
+
+.clue-code.revealed{display:block}
+
+.terminal-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin-top:20px;
+  padding:24px;
+  border-radius:21px;
+  background:#263a49;
+  color:white;
+}
+
+.terminal-card p{color:#c1d0d5;font-size:13px;line-height:1.6}
+.terminal-card button{background:#65df98;color:#174b32;padding:14px 19px}
+
+.contact{
+  padding:52px 24px;
+  border-radius:26px;
+  background:linear-gradient(135deg,#eaffef,#f0fbff);
+  text-align:center;
+}
+
+.contact p{color:#708394;line-height:1.8}
+.email{display:inline-block;margin-top:16px;padding:14px;background:white;border-radius:12px;color:#218653;font-weight:1000;overflow-wrap:anywhere}
+
+footer{padding:28px;background:#20363c;color:#a8bfba;text-align:center;font-size:12px;line-height:2}
+footer strong{color:#e2ffeb;font-family:Fredoka,sans-serif;font-size:18px}
+
+#gl-secret-screen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  overflow-y:auto;
+  padding:20px;
+  background:#0f1b2af2;
+  backdrop-filter:blur(12px);
+}
+
+#gl-secret-screen.active{display:flex;align-items:center;justify-content:center}
+
+.secret-panel{
+  width:min(790px,100%);
+  max-height:calc(100vh - 40px);
+  overflow-y:auto;
+  margin:auto;
+  padding:28px;
+  border-radius:24px;
+  background:white;
+}
+
+.secret-panel h1{font-size:clamp(30px,5vw,45px)}
+.secret-panel p{color:#68798b;line-height:1.8}
+.secret-kicker{color:#26935b;font-size:11px;font-weight:1000;letter-spacing:2px}
+
+.secret-input,.qlf-field{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:13px;
+  border:1px solid #c5ddd4;
+  border-radius:10px;
+}
+
+.secret-action,.secret-back,.qlf-button{
+  padding:13px 18px;
+  border:0;
+  border-radius:11px;
+  background:#45c982;
+  color:white;
+  font-weight:1000;
+}
+
+.secret-back{display:block;width:100%;margin-top:20px;background:#263a49}
+.secret-error{color:#c23d50!important;font-weight:900;min-height:20px}
+
+.reward-box,.secret-note{
+  margin:18px 0;
+  padding:19px;
+  border:2px dashed #80d49b;
+  border-radius:15px;
+  background:#edfff2;
+  text-align:center;
+}
+
+.reward-box code{
+  display:block;
+  margin:12px 0;
+  color:#205c37;
+  font-family:Fredoka,sans-serif;
+  font-size:24px;
+  overflow-wrap:anywhere;
+}
+
+.secret-letter,.secret-list{margin:15px 0;padding:19px;border-radius:15px;background:#f3f8f5;line-height:1.8}
+.theme-shadow{background:#25283c;color:white}
+.theme-shadow p{color:#d7d3e7}
+.theme-shadow .secret-letter,.theme-shadow .secret-list{background:#34344b}
+.theme-shadow .secret-letter p{color:#e5e3f2}
+.theme-future{background:#fbf4ff}
+.theme-tour{background:#f0fbff}
+
+#qlf-panel{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000000;
+  overflow-y:auto;
+  padding:18px;
+  background:#172b38ee;
+}
+
+#qlf-card{
+  max-width:850px;
+  margin:20px auto;
+  padding:24px;
+  border-radius:22px;
+  background:#effff8;
+  color:#263b45;
+}
+
+#qlf-card h1{font-family:Fredoka,sans-serif}
+#qlf-button{margin:5px}
+.qlf-button{margin:5px;background:#78d9bd;color:#173d35}
+.qlf-button:disabled{opacity:.5;cursor:not-allowed}
+#qlf-list{display:grid;gap:14px;margin-top:20px}
+
+.qlf-item{padding:14px;border-radius:14px;background:white}
+.qlf-item img,.qlf-item video{width:100%;max-height:300px;object-fit:contain;background:#17232d;border-radius:10px}
+.qlf-item textarea{min-height:70px}
+.qlf-status{padding:10px;border-radius:10px;background:#e2f7e9;color:#285b3c;overflow-wrap:anywhere}
+.qlf-delete{background:#ffd5d5;color:#822e2e}
+
+@media(max-width:850px){
+  header{flex-wrap:wrap;justify-content:center}
+  nav{justify-content:center}
+  .hero-inner{grid-template-columns:1fr}
+  .about-grid,.roadmap-grid,.prototype-bottom{grid-template-columns:1fr}
+  .character-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+  .hero{padding:55px 6%}
+  .section,.prototype-section,.play-section{padding:62px 6%}
+  .clue-list{grid-template-columns:1fr}
+  .terminal-card{align-items:stretch;flex-direction:column}
+  .terminal-card button{width:100%}
+  .secret-panel{padding:21px}
+  .play-frame{height:65vh;min-height:400px}
+  .float-tag.one{left:-5px}
+  .float-tag.two{right:-5px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip">🧪 INDEPENDENT GAME DEVELOPMENT PROJECT · CURRENTLY IN DEVELOPMENT</div>
+
+<header>
+  <a class="logo" href="#home">
+    <span class="logo-icon">🧪</span> Gummy Labs
+  </a>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#prototype">Prototype</a>
+    <a href="#play">Play Game 🎮</a>
+    <a href="#characters">Characters</a>
+    <a href="#roadmap">Plans</a>
+    <a href="#secrets">Secrets</a>
+    <a class="nav-contact" href="#contact">Contact ↗</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">🟢 THE OFFICIAL DEVELOPMENT WEBSITE</span>
+
+      <h1>
+        A little bit of <span class="green">science.</span><br>
+        A whole lot of <span class="blue">goo.</span>
+      </h1>
+
+      <p class="hero-copy">
+        Welcome to Gummy Labs, a creative sandbox project where gummy
+        characters, materials, experiments, and physics come together.
+        There's always something new to discover inside the lab.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#prototype" id="explore-project">
+          Explore the project ↓
+        </a>
+        <a class="btn btn-secondary" href="#characters">
+          Meet the characters
+        </a>
+      </div>
+
+      <p class="hero-copy">A little laboratory. A lot of possibilities.</p>
+    </div>
+
+    <div class="mascot-wrap">
+      <div class="mascot-backdrop"></div>
+      <div class="float-tag one">🫧 Official Lab Mascot</div>
+      <div class="float-tag two">Goo says hello!</div>
+
+      <svg class="goo-face" id="gooFace" viewBox="0 0 320 270"
+        xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Goo mascot">
+
+        <path d="M54 154 C39 139 42 117 59 108 C49 87 67 67 89 73 C93 47 119 39 139 55 C151 29 182 30 194 55 C217 43 240 59 237 83 C263 84 276 105 263 126 C283 144 272 169 252 176 C261 199 243 219 219 213 C206 239 179 243 160 224 C140 246 111 237 105 215 C79 226 57 208 65 186 C45 181 39 166 54 154Z"
+          fill="#70d987" stroke="#225d3b" stroke-width="8" stroke-linejoin="round"/>
+
+        <path d="M83 91 Q95 79 106 91" fill="none" stroke="#a9f2ae" stroke-width="8" stroke-linecap="round"/>
+        <path d="M147 65 Q159 56 170 66" fill="none" stroke="#a9f2ae" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="117" cy="142" rx="9" ry="13" fill="#173f31"/>
+        <ellipse cx="207" cy="139" rx="9" ry="13" fill="#173f31"/>
+        <circle cx="120" cy="137" r="3" fill="white"/>
+        <circle cx="210" cy="134" r="3" fill="white"/>
+        <path d="M148 166 Q161 179 177 165" fill="none" stroke="#173f31" stroke-width="7" stroke-linecap="round"/>
+        <path d="M148 167 Q161 177 174 167" fill="none" stroke="#f4fff0" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="94" cy="163" rx="12" ry="6" fill="#f28f91" opacity=".75"/>
+        <ellipse cx="229" cy="160" rx="12" ry="6" fill="#f28f91" opacity=".75"/>
+        <path d="M60 188 Q74 198 87 191" fill="none" stroke="#225d3b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">🧪 <b>EXPERIMENT.</b> CREATE. 🫧 <b>DISCOVER.</b> PLAY. ⚙️ <b>BUILD.</b> REPEAT.</div>
+
+<section class="section" id="about">
+  <div class="section-heading">
+    <span class="section-kicker">A NEW KIND OF PLAYGROUND</span>
+    <h2>Welcome to the lab!</h2>
+    <p>A sandbox built around experimenting, creating, and playing. What will you discover?</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="about-grid">
+    <article class="about-card">
+      <div class="about-icon">🧪</div>
+      <h3>Experiment</h3>
+      <p>Mix materials, test tools, and see what happens inside the sandbox. Every experiment has room for surprises.</p>
+    </article>
+
+    <article class="about-card">
+      <div class="about-icon">🫧</div>
+      <h3>Meet the gummies</h3>
+      <p>Discover a growing cast of characters with their own looks, personalities, and places in the laboratory.</p>
+    </article>
+
+    <article class="about-card">
+      <div class="about-icon">⚙️</div>
+      <h3>Make a mess</h3>
+      <p>Play with physics, interactions, and creative tools in an open-ended lab where experimentation is encouraged.</p>
+    </article>
+  </div>
+</section>
+
+<section class="prototype-section" id="prototype">
+  <div class="prototype-inner">
+    <div class="prototype-heading">
+      <span class="section-kicker">UNDER THE MICROSCOPE</span>
+      <h2>The current prototype</h2>
+      <p>Follow the development of Gummy Labs through screenshots and gameplay footage. The playable game lives in its own section below.</p>
+      <span class="status">IN DEVELOPMENT</span>
+    </div>
+
+    <h2 style="margin-top:34px">🎥 Latest Lab Footage</h2>
+    <div id="qlf-gallery" aria-live="polite">Loading footage...</div>
+
+    <div class="prototype-bottom">
+      <div class="prototype-detail">
+        <strong>🟢 Gummy characters</strong>
+        <span>Ragdoll characters and their interactions with the sandbox.</span>
+      </div>
+      <div class="prototype-detail">
+        <strong>🌊 Materials & physics</strong>
+        <span>Falling materials, experiments, and physical interactions.</span>
+      </div>
+      <div class="prototype-detail">
+        <strong>⚙️ Creative tools</strong>
+        <span>Interactive tools and ideas such as the Remix Machine.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="play-section" id="play">
+  <div class="play-inner">
+    <div class="section-heading">
+      <span class="section-kicker">THE LAB IS OPEN</span>
+      <h2>Play Gummy Powder Lab!</h2>
+      <p>The experiments are no longer just a preview. Jump into the sandbox and start creating!</p>
+      <div class="underline"></div>
+    </div>
+
+    <div class="play-card">
+      <h2>🧪 Gummy Powder Lab</h2>
+      <p>Your own little laboratory. Experiment with materials, gummies, and physics!</p>
+
+      <!-- THIS BUTTON DIRECTLY OPENS THE MAIN NETLIFY PAGE -->
+      <button class="play-button" id="open-game" type="button">
+        PLAY GAME 🎮
+      </button>
+
+      <!-- THE EMBEDDED GAME ALSO USES THE SAME CENTRAL URL -->
+      <iframe class="play-frame" id="game-frame"
+        title="Gummy Powder Lab"
+        allow="fullscreen; gamepad"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="characters">
+  <div class="section-heading">
+    <span class="section-kicker">MEET THE RESIDENTS</span>
+    <h2>The characters</h2>
+    <p>Every laboratory needs a few interesting personalities. Meet some of the characters being developed for Gummy Labs.</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="character-grid">
+    <article class="character" id="goo-character">
+      <div class="character-art" style="--bg:#e6ffed;--color:#69df91"></div>
+      <h3>Goo</h3><p>Laboratory mascot</p>
+    </article>
+    <article class="character">
+      <div class="character-art" style="--bg:#edf1f6;--color:#a9b7c9"></div>
+      <h3>Tin Bot</h3><p>Mechanical gummy</p>
+    </article>
+    <article class="character">
+      <div class="character-art" style="--bg:#e5f8ff;--color:#a8e9ff"></div>
+      <h3>Frosty</h3><p>Chilly character</p>
+    </article>
+    <article class="character">
+      <div class="character-art" style="--bg:#f0eaff;--color:#b9a0e8"></div>
+      <h3>Boulder</h3><p>Rocky character</p>
+    </article>
+    <article class="character">
+      <div class="character-art" style="--bg:#fff0f7;--color:#ffd1e7"></div>
+      <h3>Puff</h3><p>Soft and squishy</p>
+    </article>
+    <article class="character">
+      <div class="character-art" style="--bg:#fff9e5;--color:#ffe58a"></div>
+      <h3>Sparky</h3><p>Electric character</p>
+    </article>
+    <article class="character">
+      <div class="character-art" style="--bg:#fff0e7;--color:#ffad77"></div>
+      <h3>Ember</h3><p>Fire-themed character</p>
+    </article>
+  </div>
+
+  <div class="mascot-note">
+    <strong>About this Goo design:</strong>
+    This is a flat cartoon redesign made directly for the website.
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="section-heading">
+    <span class="section-kicker">THE WORK IN PROGRESS</span>
+    <h2>What's being worked on?</h2>
+    <p>Gummy Labs is growing one experiment at a time.</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="roadmap-grid">
+    <article class="roadmap-card">
+      <div class="roadmap-icon">🧪</div>
+      <h3>Sandbox development</h3>
+      <p>Continue improving materials, character physics, tools, and interactions that make the sandbox fun to experiment with.</p>
+    </article>
+    <article class="roadmap-card">
+      <div class="roadmap-icon">🫧</div>
+      <h3>Character development</h3>
+      <p>Improve character designs, animations, and individual personalities as the laboratory's cast grows.</p>
+    </article>
+    <article class="roadmap-card">
+      <div class="roadmap-icon">🌈</div>
+      <h3>Future expansions</h3>
+      <p>Explore additional content, new experiments, and possible add-on packs as the project develops.</p>
+    </article>
+  </div>
+</section>
+
+<section class="secrets-section section" id="secrets">
+  <div class="secrets-inner">
+    <div class="section-heading">
+      <span class="section-kicker">NOT EVERYTHING IS WHAT IT SEEMS</span>
+      <h2>The secret laboratory</h2>
+      <p>Some discoveries are waiting behind the laboratory doors. Think you've found everything?</p>
+      <div class="underline"></div>
+    </div>
+
+    <div class="secret-directory">
+      <div class="directory-heading">
+        <h3>🔎 Gummy Labs Secret Directory</h3>
+        <strong>CLASSIFIED FILES</strong>
+      </div>
+
+      <p class="directory-copy">Click a discovery to reveal its code. If you already know a code, you can enter it directly in the terminal.</p>
+
+      <div class="clue-list">
+        <div class="clue-card">
+          <strong>🔬 The Laboratory Tour</strong>
+          <p>A look behind the scenes at Gummy Labs.</p>
+          <button data-reveal="LABTOUR">Reveal code</button>
+          <div class="clue-code" id="clue-LABTOUR">LABTOUR</div>
+        </div>
+
+        <div class="clue-card">
+          <strong>🟢 Goo's Mystery</strong>
+          <p>Goo has a special gift for anyone who finds him.</p>
+          <button data-reveal="GOOFOUNDME">Reveal code</button>
+          <div class="clue-code" id="clue-GOOFOUNDME">GOOFOUNDME</div>
+        </div>
+
+        <div class="clue-card">
+          <strong>📁 Classified Lab Files</strong>
+          <p>A mysterious character has left something behind.</p>
+          <button data-reveal="HIDDENLAB">Reveal code</button>
+          <div class="clue-code" id="clue-HIDDENLAB">HIDDENLAB</div>
+        </div>
+
+        <div class="clue-card">
+          <strong>⭐ Future Possibilities</strong>
+          <p>A personal message and a special surprise.</p>
+          <button data-reveal="FUTURELAB">Reveal code</button>
+          <div class="clue-code" id="clue-FUTURELAB">FUTURELAB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal-card">
+      <div>
+        <h3>🔐 Secret Code Terminal</h3>
+        <p>Have a code? Open the terminal and enter it to discover what's hiding behind the laboratory doors.</p>
+      </div>
+      <button id="open-secret-terminal">Open terminal ↗</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact">
+    <span class="section-kicker">GET IN TOUCH</span>
+    <h2>Have an idea for the lab?</h2>
+    <p>Suggestions, creative ideas, and potential collaboration inquiries are welcome.</p>
+    <a class="email" href="mailto:gummylabs_owner.equinox370@simplelogin.com">gummylabs_owner.equinox370@simplelogin.com</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Gummy Labs</strong> · Created by Hunter<br>
+  An independent game development project.
+</footer>
+
+<div id="gl-secret-screen" role="dialog" aria-modal="true">
+  <div class="secret-panel" id="gl-secret-content"></div>
+</div>
+
+<div id="qlf-panel">
+  <div id="qlf-card">
+    <h1>🧪 Quick Footage Manager</h1>
+    <p>Gummy Labs owner footage control.</p>
+
+    <div id="qlf-login">
+      <h2>Owner Login</h2>
+      <input class="qlf-field" id="qlf-email" type="email" placeholder="Owner email" autocomplete="username">
+      <input class="qlf-field" id="qlf-password" type="password" placeholder="Owner password" autocomplete="current-password">
+      <button class="qlf-button" id="qlf-login-button">SIGN IN</button>
+    </div>
+
+    <div id="qlf-manager" hidden>
+      <h2>Upload footage</h2>
+      <input class="qlf-field" id="qlf-files" type="file" accept="image/*,video/*" multiple>
+      <div id="qlf-list"></div>
+      <button class="qlf-button" id="qlf-upload">PUBLISH SELECTED FOOTAGE</button>
+      <h2>Published footage</h2>
+      <div id="qlf-owned-list"></div>
+      <button class="qlf-button" id="qlf-logout">SIGN OUT</button>
+    </div>
+
+    <p id="qlf-status" class="qlf-status" aria-live="polite">Ready.</p>
+    <button class="qlf-button" id="qlf-close">CLOSE</button>
+  </div>
+</div>
+
+<script>
+/* GAME BUTTON AND EMBED SETUP */
+
+document.getElementById("open-game").addEventListener("click",launchGummyGame);
+
+/* The embedded frame uses the same Netlify address. */
+document.getElementById("game-frame").src=GUMMY_GAME_URL;
+
+/* Prototype button only scrolls to footage. */
+document.getElementById("explore-project").addEventListener("click",function(event){
+  event.preventDefault();
+  document.getElementById("prototype").scrollIntoView({behavior:"smooth"});
+  history.replaceState(null,"","#prototype");
+});
+</script>
+
+<script>
+/* SECRET TERMINAL */
+
+(() => {
+"use strict";
+
+const screen=document.getElementById("gl-secret-screen");
+const content=document.getElementById("gl-secret-content");
+
+const secrets={
+LABTOUR:{
+theme:"theme-tour",
+kicker:"GUMMY LABS FIELD GUIDE",
+title:"Welcome Behind the Scenes!",
+html:`
+<div class="secret-list">
+<h2>🧪 The Laboratory</h2>
+<p>Gummy Labs is an independent sandbox game development project. The goal is to create a place where players can experiment with materials, tools, and physics while interacting with a cast of gummy characters.</p>
+</div>
+<div class="secret-list">
+<h2>🫧 The Gummies</h2>
+<p>The laboratory has a growing cast of characters, each with their own appearance and personality. Goo is the laboratory mascot, while Tin Bot, Frosty, Boulder, Puff, Sparky, and Ember are part of the developing cast.</p>
+</div>
+<div class="secret-list">
+<h2>⚙️ The Experiments</h2>
+<p>The project explores falling materials, ragdoll gummy characters, interactive tools, and creative sandbox mechanics.</p>
+</div>
+<div class="secret-list">
+<h2>🔧 The Development Process</h2>
+<p>Gummy Labs is being built in stages. The prototype, characters, website, and future content all have room to grow.</p>
+</div>
+<div class="secret-list">
+<h2>🚧 What's Next?</h2>
+<p>There is still plenty of work ahead. The goal is to keep improving the sandbox, develop the characters, and explore possible future expansions.</p>
+</div>
+<p>Thanks for exploring the laboratory. Keep experimenting!</p>`
+},
+
+GOOFOUNDME:{
+theme:"",
+kicker:"A SPECIAL MESSAGE FROM GOO",
+title:"Oh hey! You found me!",
+html:`
+<p>Oh hey! It looks like you found one of my codes!</p>
+<p>I see that you probably want a reward for this. Well, I've decided to arrange that for you!</p>
+<p>This little exclusive Website Goo look? I decided to give it to you as a skin for the game when it officially comes out!</p>
+<p><strong>Hey, write this down!</strong></p>
+<div class="reward-box">
+<div>YOUR EXCLUSIVE WEBSITE GOO SKIN CODE</div>
+<code>GOO-WEB-GIFT-2027</code>
+<p>Reserved for the planned launch reward.</p>
+</div>
+<p>When Gummy Labs officially releases, this code is intended to unlock an exclusive Website Goo skin based on the special mascot version shown on this website.</p>
+<p>This secret won't be around forever. As the secrets slowly disappear from the website, these codes will eventually shut down.</p>
+<p>Make sure you save your code and check back when the game officially releases!</p>
+<div class="secret-note">This is a planned future game reward. It is not currently redeemable.</div>`
+},
+
+HIDDENLAB:{
+theme:"theme-shadow",
+kicker:"CLASSIFIED CHARACTER ARCHIVE",
+title:"A Message From Mr. Dark",
+html:`
+<div class="secret-letter">
+<p>Geez. I guess I'm not so hidden anymore.</p>
+<p>I should introduce myself properly. I am Mr. Dark. It appears you've found a part of the laboratory that was meant to remain undiscovered.</p>
+<p>Since you've made it this far, I will allow you a small reward.</p>
+<p>Please record the following code carefully.</p>
+<p><strong>— Mr. Dark</strong></p>
+</div>
+<div class="reward-box">
+<div>YOUR SHADOW CHARACTER REWARD CODE</div>
+<code>SHADOW-ARCHIVE-2027</code>
+<p>Reserved for the planned Shadow character launch reward.</p>
+</div>
+<p>When Gummy Labs officially releases, this code is intended to unlock Mr. Dark as a character.</p>
+<p>This secret will eventually disappear from the website. Keep your code somewhere safe.</p>
+<div class="secret-note">This is a planned future game reward. It is not currently redeemable.</div>`
+},
+
+FUTURELAB:{
+theme:"theme-future",
+kicker:"A PERSONAL MESSAGE FROM THE CREATOR",
+title:"A Little Thank-You",
+html:`
+<div class="secret-letter">
+<p>Hey.</p>
+<p>I really appreciate you for looking through this website and finding all these codes.</p>
+<p>I know the game isn't really in full release yet, and there's no need to make a website this early. But I feel so ambitious about this game that I decided to give you a little something for when it finally comes out.</p>
+<p>I know the game probably won't be coming out for a while, and even when it does, it might not look the best. But I have good intentions for this project, and I genuinely hope you enjoy it.</p>
+<p>As a little thank-you, here's something special.</p>
+<p><strong>Write this down!</strong></p>
+<p><strong>— The Creator of Gummy Labs</strong></p>
+</div>
+<div class="reward-box">
+<div>YOUR EXCLUSIVE RAINBOW SKIN CODE</div>
+<code>RAINBOW-GIFT-2027</code>
+<p>Reserved for the planned Rainbow Skin launch reward.</p>
+</div>
+<p>When Gummy Labs officially releases, this code is intended to unlock the Rainbow Skin. This skin is planned to stay outside the regular game packs.</p>
+<p>The website secrets will slowly disappear, and the codes will eventually shut down.</p>
+<p>Thank you for being here. 🌈</p>
+<div class="secret-list">
+<h2>⭐ Future Collaboration Planning</h2>
+<p>These are ideas and possibilities, not confirmed partnerships or announcements.</p>
+<p><strong>Most likely to happen:</strong> Dandy's World and RC Drift Lab.</p>
+<p><strong>Extremely difficult to arrange:</strong> Hatsune Miku and Sonic the Hedgehog.</p>
+<p>These are personal ideas for possible future collaborations. None of these partnerships has been confirmed or approved.</p>
+</div>
+<div class="secret-note">This is a planned future game reward. It is not currently redeemable.</div>`
+}
+};
+
+function closeSecret(){
+  screen.classList.remove("active");
+  document.body.style.overflow="";
+}
+
+function openSecret(theme,kicker,title,html){
+  content.className="secret-panel "+(theme||"");
+  content.innerHTML=`
+    <div class="secret-kicker">${kicker}</div>
+    <h1>${title}</h1>
+    ${html}
+    <button class="secret-back" id="gl-return">Hey, let's go back to the labs</button>
+  `;
+  screen.classList.add("active");
+  document.body.style.overflow="hidden";
+  document.getElementById("gl-return").addEventListener("click",closeSecret);
+}
+
+function showGate(){
+  content.className="secret-panel";
+  content.innerHTML=`
+    <div class="secret-kicker">GUMMY LABS SECURITY TERMINAL</div>
+    <h1>🔐 Secret Access</h1>
+    <p>Enter a code you discovered in the directory or received from someone.</p>
+    <input class="secret-input" id="gl-code-entry" maxlength="40" placeholder="Enter your secret code..." autocomplete="off">
+    <button class="secret-action" id="gl-submit-code">Unlock Secret</button>
+    <p class="secret-error" id="gl-code-error" aria-live="polite"></p>
+    <button class="secret-back" id="gl-back">Hey, let's go back to the labs</button>
+  `;
+
+  screen.classList.add("active");
+  document.body.style.overflow="hidden";
+
+  document.getElementById("gl-submit-code").addEventListener("click",unlock);
+  document.getElementById("gl-code-entry").addEventListener("keydown",e=>{
+    if(e.key==="Enter")unlock();
+  });
+  document.getElementById("gl-back").addEventListener("click",closeSecret);
+  document.getElementById("gl-code-entry").focus();
+}
+
+function unlock(){
+  const input=document.getElementById("gl-code-entry");
+  const error=document.getElementById("gl-code-error");
+  const code=input.value.trim().toUpperCase();
+
+  if(!code){
+    error.textContent="Please enter a code first.";
+    return;
+  }
+
+  if(code==="CODE_QUICK_FOOTAGE_"){
+    closeSecret();
+    if(window.GummyFootageOpen){
+      window.GummyFootageOpen();
+    }else{
+      alert("The footage manager is still loading. Please try again.");
+    }
+    return;
+  }
+
+  const secret=secrets[code];
+
+  if(!secret){
+    error.textContent="That code isn't recognized. Check the spelling and try again.";
+    return;
+  }
+
+  openSecret(secret.theme,secret.kicker,secret.title,secret.html);
+}
+
+function showGooDiscovery(){
+  openSecret("","A LITTLE LABORATORY DISCOVERY","🟢 Goo says hello!",
+    "<p>Hey! You found me!</p><p>Keep exploring the laboratory. There might be more things waiting for you!</p>");
+}
+
+document.getElementById("open-secret-terminal").addEventListener("click",showGate);
+document.getElementById("gooFace").addEventListener("click",showGooDiscovery);
+document.getElementById("goo-character").addEventListener("click",showGooDiscovery);
+
+document.querySelectorAll("[data-reveal]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const display=document.getElementById("clue-"+button.dataset.reveal);
+    display.classList.toggle("revealed");
+    button.textContent=display.classList.contains("revealed")?"Hide code":"Reveal code";
+  });
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeSecret();
+});
+
+})();
+</script>
+
+<script>
+/* SUPABASE FOOTAGE SYSTEM */
+
+(() => {
+"use strict";
+
+const SUPABASE_URL="https://kpwzbebjwzjcluxhcdnt.supabase.co";
+const SUPABASE_KEY="sb_publishable_Bq9y5ZuGzi_KihboWpSiCA_HZIygR3s";
+const BUCKET="Gummis photos";
+const OWNER_ID="e43a047a-d55d-4964-ad73-a056e0b56683";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+const panel=$("qlf-panel");
+const login=$("qlf-login");
+const manager=$("qlf-manager");
+const status=$("qlf-status");
+
+let selectedFiles=[];
+let previewURLs=[];
+
+function say(message){status.textContent=message}
+
+function clearPreviews(){
+  previewURLs.forEach(url=>URL.revokeObjectURL(url));
+  previewURLs=[];
+}
+
+async function checkSession(){
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    say("Session error: "+error.message);
+    return;
+  }
+
+  const user=data.session?.user;
+
+  if(user&&user.id===OWNER_ID){
+    login.hidden=true;
+    manager.hidden=false;
+    say("Owner account connected.");
+    await loadOwnedFootage();
+  }else{
+    if(user)await db.auth.signOut();
+    login.hidden=false;
+    manager.hidden=true;
+    say("Please sign in with your owner account.");
+  }
+}
+
+function openManager(){
+  panel.style.display="block";
+  checkSession();
+}
+
+window.GummyFootageOpen=openManager;
+
+$("qlf-close").addEventListener("click",()=>{
+  panel.style.display="none";
+});
+
+$("qlf-login-button").addEventListener("click",async()=>{
+  const email=$("qlf-email").value.trim();
+  const password=$("qlf-password").value;
+
+  if(!email||!password){
+    say("Enter your email and password.");
+    return;
+  }
+
+  const button=$("qlf-login-button");
+  button.disabled=true;
+  say("Signing in...");
+
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error)throw error;
+
+    if(!data.user||data.user.id!==OWNER_ID){
+      await db.auth.signOut();
+      throw new Error("This account is not the Gummy Labs owner account.");
+    }
+
+    $("qlf-password").value="";
+    say("Signed in successfully.");
+    await checkSession();
+
+  }catch(error){
+    say("Login failed: "+error.message);
+  }finally{
+    button.disabled=false;
+  }
+});
+
+$("qlf-files").addEventListener("change",event=>{
+  clearPreviews();
+
+  selectedFiles=Array.from(event.target.files).filter(file=>
+    file.type.startsWith("image/")||file.type.startsWith("video/")
+  );
+
+  const list=$("qlf-list");
+  list.replaceChildren();
+
+  selectedFiles.forEach(file=>{
+    const item=document.createElement("div");
+    item.className="qlf-item";
+
+    const title=document.createElement("input");
+    title.className="qlf-field";
+    title.placeholder="Footage title";
+    title.value=file.name;
+
+    const description=document.createElement("textarea");
+    description.className="qlf-field";
+    description.placeholder="Description";
+
+    const url=URL.createObjectURL(file);
+    previewURLs.push(url);
+
+    const preview=document.createElement(file.type.startsWith("video/")?"video":"img");
+    preview.src=url;
+
+    if(preview.tagName==="VIDEO"){
+      preview.controls=true;
+      preview.playsInline=true;
+    }else{
+      preview.alt=file.name;
+    }
+
+    item.append(title,description,preview);
+    list.appendChild(item);
+
+    file.qlfTitle=title;
+    file.qlfDescription=description;
+  });
+
+  say(selectedFiles.length+" file(s) ready to publish.");
+});
+
+async function publish(){
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+  if(sessionError||sessionData.session?.user?.id!==OWNER_ID){
+    say("Owner login required.");
+    await checkSession();
+    return;
+  }
+
+  if(!selectedFiles.length){
+    say("Choose some photos or videos first.");
+    return;
+  }
+
+  const button=$("qlf-upload");
+  button.disabled=true;
+
+  try{
+    for(const file of selectedFiles){
+      if(file.size>100*1024*1024){
+        throw new Error(file.name+" exceeds the 100 MB limit.");
+      }
+
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path=Date.now()+"-"+crypto.randomUUID()+"-"+safeName;
+
+      say("Uploading "+file.name+"...");
+
+      const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{
+        contentType:file.type,
+        upsert:false
+      });
+
+      if(uploadError)throw uploadError;
+
+      const {error:recordError}=await db.from("gummy_footage").insert({
+        title:file.qlfTitle.value.trim()||file.name,
+        description:file.qlfDescription.value.trim(),
+        file_path:path,
+        media_type:file.type
+      });
+
+      if(recordError){
+        await db.storage.from(BUCKET).remove([path]);
+        throw recordError;
+      }
+    }
+
+    selectedFiles=[];
+    clearPreviews();
+    $("qlf-files").value="";
+    $("qlf-list").replaceChildren();
+
+    say("Published successfully! Your footage is now public.");
+    await loadGallery();
+    await loadOwnedFootage();
+
+  }catch(error){
+    say("Upload failed: "+error.message);
+  }finally{
+    button.disabled=false;
+  }
+}
+
+$("qlf-upload").addEventListener("click",publish);
+
+function makeMedia(item){
+  const {data}=db.storage.from(BUCKET).getPublicUrl(item.file_path);
+  const media=document.createElement(item.media_type.startsWith("video/")?"video":"img");
+  media.src=data.publicUrl;
+
+  if(media.tagName==="VIDEO"){
+    media.controls=true;
+    media.playsInline=true;
+    media.preload="metadata";
+  }else{
+    media.alt=item.title;
+    media.loading="lazy";
+  }
+
+  return media;
+}
+
+async function loadGallery(){
+  const gallery=$("qlf-gallery");
+  gallery.replaceChildren();
+
+  const {data,error}=await db.from("gummy_footage")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    gallery.textContent="Footage could not be loaded: "+error.message;
+    return;
+  }
+
+  if(!data.length){
+    gallery.textContent="New gameplay footage will appear here!";
+    return;
+  }
+
+  data.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="qlf-public-item";
+
+    const heading=document.createElement("h3");
+    heading.textContent=item.title;
+
+    const description=document.createElement("p");
+    description.textContent=item.description||"";
+
+    card.append(makeMedia(item),heading,description);
+    gallery.appendChild(card);
+  });
+}
+
+async function loadOwnedFootage(){
+  const list=$("qlf-owned-list");
+  list.replaceChildren();
+
+  const {data,error}=await db.from("gummy_footage")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent="Could not load your footage: "+error.message;
+    return;
+  }
+
+  if(!data.length){
+    list.textContent="You haven't published any footage yet.";
+    return;
+  }
+
+  data.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="qlf-item";
+
+    const heading=document.createElement("strong");
+    heading.textContent=item.title;
+
+    const remove=document.createElement("button");
+    remove.className="qlf-button qlf-delete";
+    remove.textContent="DELETE FOOTAGE";
+
+    remove.addEventListener("click",async()=>{
+      if(!confirm("Delete this published footage?"))return;
+
+      remove.disabled=true;
+
+      try{
+        const {error:storageError}=await db.storage.from(BUCKET).remove([item.file_path]);
+        if(storageError)throw storageError;
+
+        const {error:recordError}=await db.from("gummy_footage").delete().eq("id",item.id);
+        if(recordError)throw recordError;
+
+        say("Footage deleted.");
+        await loadGallery();
+        await loadOwnedFootage();
+
+      }catch(error){
+        say("Delete failed: "+error.message);
+        remove.disabled=false;
+      }
+    });
+
+    card.append(heading,document.createElement("br"),remove);
+    list.appendChild(card);
+  });
+}
+
+$("qlf-logout").addEventListener("click",async()=>{
+  const {error}=await db.auth.signOut();
+
+  if(error){
+    say("Sign-out failed: "+error.message);
+    return;
+  }
+
+  login.hidden=false;
+  manager.hidden=true;
+  say("Signed out.");
+});
+
+loadGallery();
+
+})();
+</script>
+
+</body>
+</html>
