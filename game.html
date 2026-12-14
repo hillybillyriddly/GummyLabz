@@ -430,4 +430,229 @@ gummyLabsCodeInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.ge
 // END GUMMY LABS BASE GAME MERGE
 // ================================================================
 
+// ==================================================
+// TRAILERDROP — GOLDEN GOO REWARD
+// ==================================================
+
+const GOLDEN_GOO_CODE = 'TRAILERDROP';
+const GOLDEN_GOO_SAVE = 'gummylabz_golden_goo_unlocked';
+
+function unlockGoldenGoo(showPopup = true) {
+  if (document.getElementById('goldenGooButton')) {
+    if (showPopup) showGoldenGooPopup();
+    return;
+  }
+
+  const kind = {
+    n: 'Golden Goo',
+    c: [45, 100, 62],
+    tr: 'a',
+    m: 7,
+    skin: 'golden'
+  };
+
+  const index = KINDS.push(kind) - 1;
+  const button = document.createElement('button');
+
+  button.id = 'goldenGooButton';
+  button.textContent = '✨ Golden Goo';
+  button.style.border = '3px solid #ffd34d';
+  button.style.background = '#73551a';
+  button.style.color = '#fff2ad';
+
+  button.onclick = () => {
+    tool = 'g' + index;
+    document.querySelectorAll('#tools button,#gums button')
+      .forEach(b => b.setAttribute('aria-pressed', b === button));
+  };
+
+  document.getElementById('gums').appendChild(button);
+
+  if (showPopup) showGoldenGooPopup();
+}
+
+function showGoldenGooPopup() {
+  if (document.getElementById('goldenGooPopup')) return;
+
+  const popup = document.createElement('div');
+  popup.id = 'goldenGooPopup';
+
+  popup.innerHTML = `
+    <div class="goldenCard">
+      <div class="goldenSparkles">✦ ✨ ✦</div>
+      <div class="goldenFace">•ᴗ•</div>
+      <div class="goldenLab">GUMMY LABZ · LAB ZONE</div>
+      <h1>YOU GOT<br>GOLDEN GOO!!!</h1>
+      <p>✨ NEW CHARACTER UNLOCKED ✨</p>
+      <div class="goldenReward">Golden Goo has joined your characters!</div>
+      <button id="goldenClaim">AWESOME!</button>
+    </div>
+  `;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #goldenGooPopup {
+      position:fixed; inset:0; z-index:9999;
+      display:flex; align-items:center; justify-content:center;
+      padding:16px; background:#090d19eF;
+      backdrop-filter:blur(7px);
+      animation:goldFade .3s ease;
+      font-family:'Baloo 2',sans-serif;
+    }
+    .goldenCard {
+      width:min(410px,96%); padding:25px 20px;
+      text-align:center; color:white;
+      background:linear-gradient(145deg,#49340d,#182c3c);
+      border:3px solid #ffd34d; border-radius:24px;
+      box-shadow:0 0 45px #ffcf4380;
+      animation:goldPop .45s cubic-bezier(.2,1.5,.5,1);
+    }
+    .goldenSparkles {font-size:30px;color:#ffe88a}
+    .goldenFace {
+      width:105px;height:105px;margin:10px auto;
+      display:grid;place-items:center;border-radius:48%;
+      background:radial-gradient(circle at 35% 25%,#fff5a8,#ffc629 65%,#b8790c);
+      color:#654000;font-size:32px;
+      border:3px solid #fff0a1;
+      box-shadow:0 0 30px #ffd34d;
+    }
+    .goldenLab {letter-spacing:3px;color:#ffe18a;font-size:12px}
+    .goldenCard h1 {
+      color:#ffdc65;font-size:32px;line-height:1.05;
+      margin:12px 0;text-shadow:0 3px 12px #ffb00080;
+    }
+    .goldenCard p {color:#fff0a8;font-size:15px}
+    .goldenReward {margin:12px 0;color:#fff}
+    #goldenClaim {
+      background:#ffd34d;color:#49320a;border:0;
+      padding:12px 28px;font-size:16px;font-weight:800;
+    }
+    @keyframes goldFade {from{opacity:0}to{opacity:1}}
+    @keyframes goldPop {
+      from{transform:scale(.65);opacity:0}
+      to{transform:scale(1);opacity:1}
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.appendChild(popup);
+
+  document.getElementById('goldenClaim').onclick = () => {
+    popup.remove();
+  };
+}
+
+// Add a special golden glow to the character.
+const goldenPreviousDraw = draw;
+draw = function() {
+  goldenPreviousDraw();
+
+  for (const d of dolls) {
+    if (d.skin !== 'golden' || d.off[0]) continue;
+
+    const h = d.p[0];
+    ctx.save();
+    ctx.strokeStyle = '#ffd34d';
+    ctx.lineWidth = 3 * S;
+    ctx.shadowColor = '#ffbd24';
+    ctx.shadowBlur = 13 * S;
+    ctx.beginPath();
+    ctx.arc(h.x * S, h.y * S, 10 * d.s * S, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+// Redeem the trailer code.
+const goldenOriginalGo = document.getElementById('go').onclick;
+
+document.getElementById('go').onclick = function() {
+  const input = document.getElementById('code');
+  const code = input.value.trim().toUpperCase();
+
+  if (code !== GOLDEN_GOO_CODE) {
+    goldenOriginalGo();
+    return;
+  }
+
+  if (document.getElementById('goldenGooButton')) {
+    input.value = '';
+    input.placeholder = 'Already redeemed!';
+    return;
+  }
+
+  try {
+    localStorage.setItem(GOLDEN_GOO_SAVE, 'yes');
+  } catch (e) {}
+
+  input.value = '';
+  input.placeholder = 'Golden Goo unlocked!';
+  unlockGoldenGoo(true);
+};
+
+// Restore the reward when the game is reopened.
+try {
+  if (localStorage.getItem(GOLDEN_GOO_SAVE) === 'yes') {
+    unlockGoldenGoo(false);
+  }
+} catch (e) {}
+ // =====================================
+ // TRAILER SECRET: FREE CODE STONE DISPLAY
+ // Press O to activate
+ // =====================================
+
+let freeCodeScene = false;
+
+function showFreeCodeScene() {
+  reset();
+  freeCodeScene = true;
+
+  // Build large block letters using stone.
+  const letters = {
+    F: ["1111","1000","1110","1000","1000"],
+    R: ["1110","1001","1110","1010","1001"],
+    E: ["1111","1000","1110","1000","1111"],
+    C: ["0111","1000","1000","1000","0111"],
+    O: ["0110","1001","1001","1001","0110"],
+    D: ["1110","1001","1001","1001","1110"]
+  };
+
+  const words = ["FREE", "CODE"];
+  const block = 3;
+  const gap = 1;
+  const letterWidth = 4 * block + gap;
+  const totalWidth = (words[0].length * letterWidth) - gap;
+  const startX = Math.max(2, Math.floor((W - totalWidth) / 2));
+  const startY = Math.max(5, Math.floor(H / 2) - 9);
+
+  words.forEach((word, row) => {
+    let x = startX;
+    for (const ch of word) {
+      const pattern = letters[ch];
+      pattern.forEach((line, y) => {
+        for (let col = 0; col < line.length; col++) {
+          if (line[col] !== "1") continue;
+          for (let by = 0; by < block; by++) {
+            for (let bx = 0; bx < block; bx++) {
+              const px = x + col * block + bx;
+              const py = startY + row * 20 + y * block + by;
+              if (inb(px, py)) set(py * W + px, 3);
+            }
+          }
+        }
+      });
+      x += letterWidth;
+    }
+  });
+}
+
+// Keyboard shortcut.
+document.addEventListener('keydown', event => {
+  if (event.key.toLowerCase() !== 'o') return;
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+  showFreeCodeScene();
+});
+
+
 </script></body></html>
