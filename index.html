@@ -1731,6 +1731,122 @@ initializeSupabase();
 
 })();
 </script>
+<style>
+#dlc-addon{
+  max-width:1000px;
+  margin:70px auto;
+  padding:35px 7%;
+  scroll-margin-top:100px;
+}
+#dlc-addon .dlc-box{
+  padding:30px;
+  border:2px solid #c9f1d5;
+  border-radius:25px;
+  background:linear-gradient(145deg,#fff,#effff4);
+  box-shadow:0 12px 30px #294c3610;
+}
+#dlc-addon .dlc-label{
+  display:inline-block;
+  padding:8px 13px;
+  border-radius:20px;
+  background:#dff9e7;
+  color:#198452;
+  font-size:11px;
+  font-weight:1000;
+}
+#dlc-addon h2{
+  margin:18px 0 8px;
+  font-size:38px;
+}
+#dlc-addon p{
+  color:#718296;
+  line-height:1.8;
+}
+#dlc-addon .dlc-features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:22px;
+}
+#dlc-addon .dlc-feature{
+  padding:18px;
+  border-radius:15px;
+  background:#f0faf3;
+  text-align:center;
+  font-weight:900;
+}
+#dlc-addon .dlc-feature span{
+  display:block;
+  font-size:30px;
+  margin-bottom:8px;
+}
+#dlc-addon .dlc-footer{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid #dcefe3;
+  font-size:12px;
+}
+@media(max-width:600px){
+  #dlc-addon .dlc-features{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+<script>
+(function(){
+  const nav=document.querySelector("header nav");
+  if(nav && !document.querySelector('#gummy-dlc-link')){
+    const link=document.createElement("a");
+    link.id="gummy-dlc-link";
+    link.href="#dlc-addon";
+    link.textContent="Free DLC 🎁";
+    nav.insertBefore(link,nav.querySelector(".nav-contact"));
+  }
+})();
+</script>
+
+<section id="dlc-addon">
+  <div class="section-heading">
+    <span class="section-kicker">EXTRA CONTENT FOR THE LAB</span>
+    <h2>Free DLC</h2>
+    <p>Free content packs bringing new additions to Gummy Powder Lab!</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="dlc-box">
+    <span class="dlc-label">🎁 FREE DLC · PACK 1</span>
+    <h2>🕺 Animation Pack 1</h2>
+    <p>
+      Give every gummy more ways to move!
+      This first animation pack introduces three new
+      shared animations for all characters.
+    </p>
+
+    <div class="dlc-features">
+      <div class="dlc-feature">
+        <span>💃</span>
+        Generic dances
+      </div>
+      <div class="dlc-feature">
+        <span>😎</span>
+        Swagger walk
+      </div>
+      <div class="dlc-feature">
+        <span>⬆️</span>
+        New jumping animation
+      </div>
+    </div>
+
+    <p class="dlc-footer">
+      Version 1 · Free for everyone<br>
+      Character-specific animations are planned for a future update.
+    </p>
+  </div>
+</section>
+</body>
+</html>
+
 
 </body>
 </html>
