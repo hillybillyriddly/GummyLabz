@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hillybillyriddly.github.io/GummyLabz/sitemap.xml
